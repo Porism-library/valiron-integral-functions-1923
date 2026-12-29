@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Transcribed from: Georges Valiron, Lectures on the General Theory of Integral Functions, Toulouse, Édouard Privat, 1923. -->
+<!-- Catalog record: books/valiron-integral-functions-1923.yml.  Scan: internet-archive lectures-general-theory-integral-functions-1923. -->
+<!-- Each entry is its own file in entries/, written by one entry job; the working papers are in ../transcription. -->
+<pretext xml:lang="en-GB" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <docinfo>
+        <directories external="../assets"/>
+        <!-- Macros for the whole book, in forms MathJax accepts.  An entry job adds the -->
+        <!-- ones its entry needs, one per line, and never changes or removes another's.  -->
+        <macros>
+        </macros>
+    </docinfo>
+
+    <book xml:id="book-valiron-integral-functions-1923">
+        <title>Lectures on the General Theory of Integral Functions</title>
+        <subtitle>Translated by E. F. Collingwood, with a preface by W. H. Young</subtitle>
+
+        <frontmatter>
+            <!-- The authors and the colophon's text, kept up to date by the catalog. -->
+            <xi:include href="bibinfo.ptx"/>
+            <titlepage>
+                <titlepage-items/>
+            </titlepage>
+            <colophon xml:id="porism-colophon">
+                <colophon-items/>
+            </colophon>
+            <!-- Original: Preface, printed pages v-vi -->
+            <xi:include href="entries/preface.ptx"/>
+            <!-- Original: Avertissement, printed pages vii-viii -->
+            <xi:include href="entries/avertissement.ptx"/>
+        </frontmatter>
+
+        <!-- Original: I. Preliminary notions, printed pages 1-15 -->
+        <xi:include href="entries/ch1.ptx"/>
+        <!-- Original: II. The function M(r) and the coefficients in the expansion of f(z), printed pages 16-47 -->
+        <xi:include href="entries/ch2.ptx"/>
+        <!-- Original: III. The zeros of functions of finite order and Borel's theorem, printed pages 48-92 -->
+        <xi:include href="entries/ch3.ptx"/>
+        <!-- Original: IV. On the values assumed by an integral function in the neighbourhood of points of maximum modulus, printed pages 93-120 -->
+        <xi:include href="entries/ch4.ptx"/>
+        <!-- Original: V. Asymptotic values and paths of determination, printed pages 121-146 -->
+        <xi:include href="entries/ch5.ptx"/>
+        <!-- Original: VI. Generalisations of Picard's theorem, printed pages 147-175 -->
+        <xi:include href="entries/ch6.ptx"/>
+
+        <backmatter>
+            <!-- Original: A. A note on algebraic functions, printed pages 177-181 -->
+            <xi:include href="entries/appendix-a.ptx"/>
+            <!-- Original: B. The genus of a function of integral order, printed pages 182-187 -->
+            <xi:include href="entries/appendix-b.ptx"/>
+            <!-- Original: C. On the zeros of functions of integral order and regular growth, printed pages 188-195 -->
+            <xi:include href="entries/appendix-c.ptx"/>
+            <!-- Original: D. The inverse function of an integral function f(z), printed pages 196-204 -->
+            <xi:include href="entries/appendix-d.ptx"/>
+            <!-- Original: Bibliography, printed pages 205-208 -->
+            <xi:include href="entries/bibliography.ptx"/>
+        </backmatter>
+    </book>
+</pretext>
