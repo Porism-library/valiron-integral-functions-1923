@@ -1,0 +1,4 @@
+# Which catalog record this repository belongs to.  Written by the catalog; do not edit by hand.
+catalog: porism-library/porism-catalog
+book_id: valiron-integral-functions-1923
+scan: {provider: internet-archive, provider_id: "lectures-general-theory-integral-functions-1923", sha256: d5fb49f722721e5708b9347719ec63b544b2f33e8b2468e56f173bcaa4eea735}
