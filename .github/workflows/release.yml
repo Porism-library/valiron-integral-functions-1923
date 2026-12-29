@@ -1,0 +1,59 @@
+# When a version tag is made (v1, v2, ...: the catalog tags the reviewed commit at each listing),
+# build the PDF and attach it to a GitHub Release of that tag.  That file never changes, so it
+# is the one to cite.  Run by hand, or by the catalog, it builds an existing tag that has no PDF
+# yet with the tools named here, which may be newer than the tag's own.
+name: Release
+run-name: Release ${{ inputs.tag || github.ref_name }}
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "An existing tag, such as v1"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the PreTeXt CLI, PreFigure and TeX Live
+        run: |
+          pip install "pretext==2.59.0" "prefig==0.8.0"
+          prefig init
+          # GitHub's machines use Azure's copy of the Ubuntu packages, which now and then sends them
+          # at 50 kB/s: an hour for these.  After two minutes, go on from Ubuntu's own server.
+          apt="apt-get -q -o Acquire::Retries=3 -o Acquire::http::Timeout=30"
+          get="$apt update && $apt install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-latex-recommended \
+            texlive-fonts-recommended texlive-science texlive-pictures lmodern fonts-lmodern fonts-cmu fonts-stix \
+            fonts-freefont-otf librsvg2-bin"
+          sudo timeout 120 bash -c "$get --download-only" || {
+            echo; echo "::notice::The Ubuntu mirror is slow or down; using archive.ubuntu.com."
+            sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/' /etc/apt/apt-mirrors.txt
+          }
+          sudo bash -c "$get"
+      - name: Build the PDF
+        run: |
+          pretext build print
+          cp output/print/main.pdf "valiron-integral-functions-1923-${TAG}.pdf"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "valiron-integral-functions-1923-${TAG}.pdf"
+          else
+            gh release create "$TAG" "valiron-integral-functions-1923-${TAG}.pdf" --title "$TAG" --notes "Reviewed release $TAG. The catalog record says what review it has had." --verify-tag
+          fi
